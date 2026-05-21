@@ -1,0 +1,15 @@
+{% extends 'orders/base.html' %}
+
+{% block content %}
+<div style="max-width: 500px; margin: auto; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-top: 40px; text-align: center;">
+    <h2 style="color: #dc3545;">⚠️ تأكيد حذف الطلب</h2>
+    <hr>
+    <p>هل أنت متأكد تماماً من رغبتك في حذف الطلب: <strong>"{{ object.title }}"</strong>؟ لا يمكن التراجع عن هذا الإجراء.</p>
+    <br>
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">نعم، قم بالحذف نهائياً</button>
+        <a href="{% url 'order_list' %}" style="margin-right: 15px; color: #6c757d; text-decoration: none; font-weight: bold;">تراجع وإلغاء</a>
+    </form>
+</div>
+{% endblock %}
